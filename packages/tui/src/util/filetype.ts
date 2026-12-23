@@ -1,6 +1,6 @@
 import path from "node:path"
 
-export const LANGUAGE_EXTENSIONS: Record<string, string> = {
+const LANGUAGE_EXTENSIONS: Record<string, string> = {
   ".abap": "abap",
   ".bat": "bat",
   ".bib": "bibtex",
@@ -129,7 +129,10 @@ export const LANGUAGE_EXTENSIONS: Record<string, string> = {
 
 export function filetype(input?: string) {
   if (!input) return "none"
-  const language = LANGUAGE_EXTENSIONS[path.extname(input)]
+  // Files such as `Makefile` have no extension, so their whole name is looked up.
+  const key = (path.extname(input) || path.basename(input)).toLowerCase()
+  const language = Object.hasOwn(LANGUAGE_EXTENSIONS, key) ? LANGUAGE_EXTENSIONS[key] : undefined
+  if (!language) return
   if (["typescriptreact", "javascriptreact", "javascript"].includes(language)) return "typescript"
   return language
 }

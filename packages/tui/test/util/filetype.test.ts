@@ -16,6 +16,13 @@ describe("util.filetype", () => {
     expect(parsers.parsers.some((parser) => languages.every((language) => language === parser.filetype))).toBe(true)
   })
 
+  test("matches uppercase extensions and extensionless names", () => {
+    expect(filetype("analysis.R")).toBe("r")
+    expect(filetype("src/Makefile")).toBe("makefile")
+    expect(filetype("LICENSE")).toBeUndefined()
+    expect(filetype("constructor")).toBeUndefined()
+  })
+
   test("uses none for missing filenames", () => {
     expect(filetype()).toBe("none")
     expect(filetype("")).toBe("none")
